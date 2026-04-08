@@ -35,7 +35,7 @@
         }
 
         .sidebar-header { padding: 30px 25px; text-align: center; }
-        .sidebar-logo { width: 100%; height: 100%; object-fit: contain; margin-bottom: 15px; }
+        .sidebar-logo { width: 230px; height: 100%; object-fit: contain; margin-bottom: 15px; }
         .sidebar-nav { padding: 0 15px; }
 
         .sidebar a {

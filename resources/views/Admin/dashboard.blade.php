@@ -40,7 +40,7 @@
         }
 
         .sidebar-logo {
-            width: 100%;
+            width: 230px;
             height: 100%;
             object-fit: contain;
             margin-bottom: 15px;

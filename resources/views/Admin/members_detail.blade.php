@@ -61,7 +61,7 @@
                                             @if($loan->return_date)
                                                 {{ \Carbon\Carbon::parse($loan->return_date)->format('d/m/Y') }}
                                             @else
-                                                <span class="text-muted italic">- Belum Kembali -</span>
+                                                <span class="text-muted italic">Belum Dikembalikan</span>
                                             @endif
                                         </td>
                                         <td>

@@ -228,7 +228,7 @@
         @empty
         <div class="col-12 text-center py-5 empty-state">
             <img src="https://illustrations.popsy.co/gray/home-office.svg" alt="Empty">
-            <h4 class="fw-bold text-muted">Wah, rak buku kosong!</h4>
+            <h4 class="fw-bold text-muted">Rak buku sedang kosong!</h4>
         </div>
         @endforelse
     </div>
