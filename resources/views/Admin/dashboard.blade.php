@@ -186,8 +186,8 @@
                 <hr class="opacity-10">
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
-                    <button type="submit" class="btn btn-light w-100 text-danger fw-bold border-0 py-2" style="border-radius: 10px;">
-                        <i class="fas fa-power-off me-2"></i> Keluar
+                    <button type="submit" class="btn btn-light w-100 text-danger fw-bold border-0 py-2">
+                        <i class="fas fa-power-off me-2"></i>Keluar
                     </button>
                 </form>
             </div>

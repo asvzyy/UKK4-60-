@@ -167,7 +167,7 @@
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
                     <button type="submit" class="btn btn-light w-100 text-danger fw-bold border-0 py-2">
-                        <i class="fas fa-power-off me-2"></i> Keluar
+                        <i class="fas fa-power-off me-2"></i>Keluar
                     </button>
                 </form>
             </div>
@@ -228,7 +228,7 @@
                             <td class="text-center">
                                 @if($book->stock <= 0)
                                     <span class="stock-badge bg-danger-subtle text-danger">Habis</span>
-                                @elseif($book->stock <= 3)
+                                @elseif($book->stock <= 1)
                                     <span class="stock-badge bg-warning-subtle text-warning">{{ $book->stock }} Tersisa</span>
                                 @else
                                     <span class="stock-badge bg-info-subtle text-info">{{ $book->stock }} Buku</span>

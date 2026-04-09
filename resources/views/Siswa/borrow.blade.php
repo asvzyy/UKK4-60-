@@ -42,6 +42,27 @@
             letter-spacing: -0.5px;
         }
 
+        /* Filter Section Styles */
+        .filter-card {
+            border: none;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+        }
+
+        .form-control-custom {
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            padding: 12px 15px;
+            transition: all 0.3s;
+        }
+
+        .form-control-custom:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* Book Card Styles */
         .book-card {
             border: none;
             border-radius: 24px;
@@ -72,10 +93,6 @@
             border: 1px solid rgba(0,0,0,0.05);
         }
 
-        .text-success { color: #2ecc71 !important; }
-        .text-warning { color: #f39c12 !important; }
-        .text-danger { color: #e74c3c !important; }
-
         .book-cover-wrapper {
             height: 250px;
             background: linear-gradient(45deg, #f1f5f9, #e2e8f0);
@@ -95,11 +112,6 @@
 
         .book-card:hover .book-cover-img {
             transform: scale(1.1);
-        }
-
-        .book-cover-icon {
-            font-size: 4rem;
-            color: #94a3b8;
         }
 
         .btn-pinjam {
@@ -128,7 +140,6 @@
             transition: all 0.3s;
         }
 
-        /* Custom Alert Style */
         .alert-custom {
             border: none;
             border-radius: 16px;
@@ -152,9 +163,7 @@
         <div class="alert alert-warning alert-custom shadow-sm border-start border-4 border-warning alert-dismissible fade show mb-4" role="alert">
             <div class="d-flex align-items-center">
                 <i class="fas fa-exclamation-triangle me-3 fs-4"></i>
-                <div>
-                    <strong>Ops!</strong> {{ session('warning') }}
-                </div>
+                <div><strong>Ops!</strong> {{ session('warning') }}</div>
             </div>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
@@ -164,22 +173,57 @@
         <div class="alert alert-success alert-custom shadow-sm border-start border-4 border-success alert-dismissible fade show mb-4" role="alert">
             <div class="d-flex align-items-center">
                 <i class="fas fa-check-circle me-3 fs-4"></i>
-                <div>
-                    <strong>Berhasil!</strong> {{ session('success') }}
-                </div>
+                <div><strong>Berhasil!</strong> {{ session('success') }}</div>
             </div>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     @endif
 
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 gap-3">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
         <div>
             <h1 class="header-title mb-1">Katalog Buku</h1>
-            <p class="text-muted mb-0">Pilih buku yang ingin kamu baca hari ini.</p>
+            <p class="text-muted mb-0">Temukan buku favoritmu dan pinjam sekarang!</p>
         </div>
         <a href="{{ route('siswa.dashboard') }}" class="btn btn-back shadow-sm">
             <i class="fas fa-arrow-left me-2"></i> Kembali ke Dashboard
         </a>
+    </div>
+
+    <div class="card filter-card mb-5">
+        <div class="card-body p-4">
+            <form action="{{ route('siswa.borrow') }}" method="GET" class="row g-3">
+                <div class="col-md-5">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-0" style="border-radius: 12px 0 0 12px;">
+                            <i class="fas fa-search text-muted"></i>
+                        </span>
+                        <input type="text" name="search" class="form-control bg-light border-0 ps-0"
+                               placeholder="Cari judul atau penulis..." value="{{ request('search') }}"
+                               style="border-radius: 0 12px 12px 0; height: 50px;">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <select name="category" class="form-select bg-light border-0" style="border-radius: 12px; height: 50px;">
+                        <option value="">Semua Kategori</option>
+                        @foreach($categories as $cat)
+                            <option value="{{ $cat->id }}" {{ request('category') == $cat->id ? 'selected' : '' }}>
+                                {{ $cat->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary flex-grow-1 fw-bold" style="border-radius: 12px; background: var(--primary); border: none;">
+                        Filter
+                    </button>
+                    @if(request('search') || request('category'))
+                        <a href="{{ route('siswa.borrow') }}" class="btn btn-light" style="border-radius: 12px; border: 1px solid #e2e8f0;">
+                            <i class="fas fa-undo"></i>
+                        </a>
+                    @endif
+                </div>
+            </form>
+        </div>
     </div>
 
     <div class="row g-4">
@@ -187,7 +231,7 @@
         <div class="col-sm-6 col-md-4 col-xl-3">
             <div class="card book-card shadow-sm h-100">
 
-                <div class="stock-badge {{ $book->stock > 5 ? 'text-success' : ($book->stock > 0 ? 'text-warning' : 'text-danger') }}">
+                <div class="stock-badge {{ $book->stock > 0 ? 'text-success' : 'text-danger' }}">
                     <i class="fas {{ $book->stock > 0 ? 'fa-check-circle' : 'fa-times-circle' }} me-1"></i>
                     {{ $book->stock > 0 ? $book->stock . ' Tersedia' : 'Habis' }}
                 </div>
@@ -196,11 +240,19 @@
                     @if($book->cover)
                         <img src="{{ asset('storage/' . $book->cover) }}" class="book-cover-img" alt="{{ $book->title }}">
                     @else
-                        <i class="fas fa-book-open book-cover-icon"></i>
+                        <div class="text-center text-muted">
+                            <i class="fas fa-book-open fa-4x mb-2 opacity-25"></i>
+                            <p class="small mb-0">No Cover</p>
+                        </div>
                     @endif
                 </div>
 
                 <div class="card-body p-4">
+                    <div class="mb-2">
+                        <span class="badge bg-light text-primary border-0 rounded-pill px-3 py-2" style="font-size: 0.65rem; font-weight: 700;">
+                            {{ $book->category->name ?? 'Uncategorized' }}
+                        </span>
+                    </div>
                     <h5 class="card-title fw-bold text-dark mb-1 text-truncate" title="{{ $book->title }}">
                         {{ $book->title }}
                     </h5>
@@ -226,9 +278,11 @@
             </div>
         </div>
         @empty
-        <div class="col-12 text-center py-5 empty-state">
-            <img src="https://illustrations.popsy.co/gray/home-office.svg" alt="Empty">
-            <h4 class="fw-bold text-muted">Rak buku sedang kosong!</h4>
+        <div class="col-12 text-center py-5">
+            <img src="https://illustrations.popsy.co/gray/home-office.svg" alt="Empty" style="width: 200px;" class="mb-4">
+            <h4 class="fw-bold text-muted">Buku tidak ditemukan!</h4>
+            <p class="text-secondary">Coba gunakan kata kunci lain atau reset filter.</p>
+            <a href="{{ route('siswa.borrow') }}" class="btn btn-primary mt-2" style="border-radius: 10px;">Lihat Semua Buku</a>
         </div>
         @endforelse
     </div>

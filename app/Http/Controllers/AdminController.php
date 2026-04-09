@@ -14,7 +14,6 @@ class AdminController extends Controller
         $countBooks = Book::count();
         $countMembers = User::where('role', 'siswa')->count();
         $countLoans = Loan::where('status', 'borrowed')->count();
-
         return view('admin.dashboard', compact('countBooks', 'countMembers', 'countLoans'));
     }
 
@@ -33,17 +32,14 @@ class AdminController extends Controller
     public function toggleMemberStatus($id)
     {
         $user = User::findOrFail($id);
-
         $user->status = ($user->status == 'aktif') ? 'nonaktif' : 'aktif';
         $user->save();
-
         return back()->with('success', 'Status anggota ' . $user->name . ' berhasil diperbarui!');
     }
 
     public function manageTransactions()
     {
         $transactions = Loan::with(['book', 'user'])->latest()->get();
-
         return view('admin.transactions', compact('transactions'));
     }
 

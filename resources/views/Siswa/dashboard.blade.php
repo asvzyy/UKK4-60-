@@ -104,8 +104,8 @@
             <span class="me-3 d-none d-md-inline text-muted small">Halo, <strong>{{ Auth::user()->name }}</strong></span>
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
-                <button class="btn btn-outline-danger btn-sm border-0 fw-bold">
-                    <i class="fas fa-sign-out-alt me-1"></i> Keluar
+                <button type="submit" class="btn btn-outline-danger btn-sm border-0 fw-bold">
+                    <i class="fas fa-sign-out-alt me-1"></i>Keluar
                 </button>
             </form>
         </div>
