@@ -16,7 +16,7 @@ class RoleMiddleware
     public function handle(Request $request, Closure $next, $role): Response
     {
         if (!$request->user() || $request->user()->role !== $role) {
-            abort(403, 'Akses ditolak! Halaman ini khusus untuk ' . $role);
+            abort(403, 'Akses Anda ditolak! Halaman ini khusus untuk ' . $role);
         }
         return $next($request);
     }
