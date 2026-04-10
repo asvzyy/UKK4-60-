@@ -3,92 +3,145 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Siswa Dashboard - ReadNest</title>
+    <title>Siswa Dashboard - PusPin</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --primary: #667eea;
-            --secondary: #764ba2;
-            --bg-light: #f8fafc;
+            --primary: #0077ff; /* Electric Blue */
+            --secondary: #0a192f; /* Deep Navy */
+            --cyan-glow: #00f2ff;
+            --bg-light: #f4f7fa;
         }
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: var(--bg-light);
-            color: #2d3436;
+            color: #1e293b;
         }
 
-        /* Navbar & Brand */
+        /* Navbar */
         .navbar {
             background: white !important;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 2px solid rgba(0, 119, 255, 0.05);
+            padding: 15px 0;
         }
 
-        /* Welcome Section */
-        .welcome-banner {
+        .navbar-brand span {
+            font-weight: 800;
+            letter-spacing: -0.5px;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border-radius: 24px;
-            padding: 40px;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Banner */
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            border-radius: 30px;
+            padding: 50px;
             color: white;
             position: relative;
             overflow: hidden;
-            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 119, 255, 0.15);
+            margin-bottom: 40px;
         }
 
-        /* Stats Cards */
+        .welcome-banner::after {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: var(--cyan-glow);
+            filter: blur(100px);
+            opacity: 0.2;
+        }
+
+        /* Stats */
         .stat-card {
             border: none;
-            border-radius: 20px;
-            transition: transform 0.3s;
+            border-radius: 24px;
+            background: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0,0,0,0.02);
         }
 
         .stat-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 119, 255, 0.1) !important;
         }
 
-        /* Table Styling */
+        /* Table & Cards */
         .custom-card {
             border: none;
-            border-radius: 24px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-radius: 30px;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+            overflow: hidden;
+        }
+
+        .card-header {
+            border-bottom: 1px solid #f1f5f9 !important;
         }
 
         .table thead th {
             background-color: #f8fafc;
             text-transform: uppercase;
-            font-size: 0.75rem;
-            letter-spacing: 1px;
-            font-weight: 700;
-            color: #64748b;
-            border: none;
+            font-size: 0.7rem;
+            letter-spacing: 1.2px;
+            font-weight: 800;
+            color: #94a3b8;
+            padding: 20px;
         }
 
         .book-img-placeholder {
-            width: 50px;
-            height: 70px;
-            background: #e2e8f0;
-            border-radius: 8px;
+            width: 55px;
+            height: 75px;
+            background: #f1f5f9;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #94a3b8;
-            overflow: hidden; /* Agar gambar tidak keluar dari border radius */
+            color: var(--primary);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
         }
 
         .book-img-placeholder img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            border-radius: 12px;
         }
 
         .btn-action {
-            border-radius: 12px;
-            padding: 8px 20px;
-            font-weight: 600;
+            border-radius: 14px;
+            padding: 10px 24px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .btn-primary-puspin {
+            background: var(--primary);
+            border: none;
+            color: white;
+        }
+
+        .btn-primary-puspin:hover {
+            background: var(--secondary);
+            transform: scale(1.05);
+        }
+
+        .badge-puspin {
+            background: rgba(0, 119, 255, 0.1);
+            color: var(--primary);
+            font-weight: 700;
+            border: 1px solid rgba(0, 119, 255, 0.1);
         }
     </style>
 </head>
@@ -96,67 +149,71 @@
 
 <nav class="navbar navbar-expand-lg sticky-top">
     <div class="container">
-        <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
-            <span style="background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">ReadNest</span>
+        <a class="navbar-brand d-flex align-items-center" href="#">
+            <span>PusPin</span>
         </a>
 
         <div class="d-flex align-items-center">
-            <span class="me-3 d-none d-md-inline text-muted small">Halo, <strong>{{ Auth::user()->name }}</strong></span>
+            <div class="text-end me-3 d-none d-md-block">
+                <small class="text-muted d-block" style="font-size: 10px; font-weight: 700; text-transform: uppercase;">Akses Siswa</small>
+                <span class="fw-bold">{{ Auth::user()->name }}</span>
+            </div>
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
-                <button type="submit" class="btn btn-outline-danger btn-sm border-0 fw-bold">
-                    <i class="fas fa-sign-out-alt me-1"></i>Keluar
+                <button type="submit" class="btn btn-light rounded-pill px-3 fw-bold text-danger btn-sm">
+                    <i class="fas fa-power-off me-1"></i> Keluar
                 </button>
             </form>
         </div>
     </div>
 </nav>
 
-<div class="container py-4">
+<div class="container py-5">
     @if(session('success'))
-        <div class="alert alert-success border-0 shadow-sm rounded-4 alert-dismissible fade show" role="alert">
+        <div class="alert alert-success border-0 shadow-sm rounded-4 alert-dismissible fade show mb-4" role="alert">
             <div class="d-flex align-items-center">
-                <i class="fas fa-check-circle me-3 fs-4"></i>
-                <div>{{ session('success') }}</div>
+                <i class="fas fa-circle-check me-3 fs-4"></i>
+                <div class="fw-bold text-dark">{{ session('success') }}</div>
             </div>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     @endif
 
-    <div class="welcome-banner shadow-lg">
+    <div class="welcome-banner">
         <div style="position: relative; z-index: 10;">
-            <h1 class="fw-bold mb-2">Selamat Datang, {{ Auth::user()->name }}!</h1>
-            <p class="lead mb-4 opacity-75">Sudahkah kamu menemukan buku favoritmu hari ini?</p>
-            <a href="{{ route('siswa.borrow') }}" class="btn btn-light btn-lg text-primary fw-bold px-4 rounded-pill">
-                <i class="fas fa-search me-2"></i> Cari Buku Baru
+            <span class="badge bg-white text-primary mb-3 rounded-pill px-3 py-2 fw-bold">Pusat Pintar Literasi</span>
+            <h1 class="fw-800 mb-2">Eksplorasi Ide, {{ Auth::user()->name }}!</h1>
+            <p class="lead mb-4 opacity-75">Akses ribuan pengetahuan dalam genggamanmu.</p>
+            <a href="{{ route('siswa.borrow') }}" class="btn btn-white btn-lg fw-800 px-5 rounded-pill shadow" style="background: white; color: var(--secondary);">
+                <i class="fas fa-compass me-2"></i> Jelajahi Koleksi
             </a>
         </div>
-        <i class="fas fa-book-open" style="font-size: 150px; position: absolute; right: 50px; bottom: -20px; opacity: 0.1;"></i>
+        <i class="fas fa-microchip" style="font-size: 180px; position: absolute; right: 30px; bottom: -40px; opacity: 0.07;"></i>
     </div>
 
-    <div class="row mb-4">
-        <div class="col-md-4 mb-3">
-            <div class="card stat-card shadow-sm p-3 border-0">
+    <div class="row mb-5">
+        <div class="col-md-4">
+            <div class="card stat-card shadow-sm p-4 border-0">
                 <div class="d-flex align-items-center">
-                    <div class="bg-primary bg-opacity-10 p-3 rounded-4 text-primary me-3">
-                        <i class="fas fa-bookmark fs-4"></i>
+                    <div class="bg-primary bg-opacity-10 p-4 rounded-4 text-primary me-4">
+                        <i class="fas fa-layer-group fs-3"></i>
                     </div>
                     <div>
-                        <h6 class="text-muted mb-0 small fw-bold">Dipinjam</h6>
-                        <h4 class="fw-bold mb-0">{{ $myLoans->count() }} Buku</h4>
+                        <h6 class="text-muted mb-1 small fw-bold text-uppercase">Buku Aktif</h6>
+                        <h3 class="fw-800 mb-0">{{ $myLoans->count() }} <span class="fs-6 fw-normal text-muted">Unit</span></h3>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="card custom-card shadow-sm mt-2">
-        <div class="card-header bg-white py-4 px-4 border-0 d-flex align-items-center justify-content-between">
-            <h5 class="mb-0 fw-bold">
-                <i class="fas fa-swatchbook text-primary me-2"></i> Rak Buku Kamu
+    <div class="card custom-card shadow-sm">
+        <div class="card-header bg-white py-4 px-4 d-flex align-items-center justify-content-between">
+            <h5 class="mb-0 fw-800" style="color: var(--secondary);">
+                <i class="fas fa-boxes-stacked text-primary me-2"></i> Inventaris Pinjaman
             </h5>
-            <span class="badge px-3 py-2 rounded-pill" style="background: rgba(102, 126, 234, 0.1); color: var(--primary);">
-                Total: {{ $myLoans->count() }}
+            <span class="badge badge-puspin px-4 py-2 rounded-pill">
+                {{ $myLoans->count() }} Koleksi Aktif
             </span>
         </div>
 
@@ -165,36 +222,36 @@
                 <table class="table table-hover align-middle mb-0">
                     <thead>
                         <tr>
-                            <th class="ps-4">Detail Buku</th>
-                            <th>Tgl Pinjam</th>
-                            <th>Batas Waktu</th>
-                            <th class="text-center">Aksi</th>
+                            <th class="ps-5">Informasi Koleksi</th>
+                            <th>Periode Pinjam</th>
+                            <th>Status Deadline</th>
+                            <th class="text-center">Kendali</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse($myLoans as $loan)
                         <tr>
-                            <td class="ps-4 py-3">
+                            <td class="ps-5 py-4">
                                 <div class="d-flex align-items-center">
-                                    <div class="book-img-placeholder me-3 shadow-sm">
+                                    <div class="book-img-placeholder me-4">
                                         @if($loan->book && $loan->book->cover)
                                             <img src="{{ asset('storage/' . $loan->book->cover) }}" alt="Cover">
                                         @else
-                                            <i class="fas fa-book"></i>
+                                            <i class="fas fa-file-invoice"></i>
                                         @endif
                                     </div>
                                     <div>
-                                        <div class="fw-bold text-dark">{{ $loan->book->title ?? 'Buku Tidak Ditemukan' }}</div>
-                                        <div class="text-muted small">
-                                            <i class="fas fa-pen-nib me-1" style="font-size: 10px;"></i> {{ $loan->book->author ?? '-' }}
+                                        <div class="fw-800 text-dark fs-6">{{ $loan->book->title ?? 'N/A' }}</div>
+                                        <div class="text-muted small fw-600">
+                                            <i class="fas fa-user-tag me-1 text-primary" style="font-size: 10px;"></i> {{ $loan->book->author ?? '-' }}
                                         </div>
                                     </div>
                                 </div>
                             </td>
                             <td>
-                                <span class="text-secondary small fw-bold">
+                                <div class="fw-bold text-secondary">
                                     {{ \Carbon\Carbon::parse($loan->loan_date)->translatedFormat('d M Y') }}
-                                </span>
+                                </div>
                             </td>
                             <td>
                                 @php
@@ -202,19 +259,19 @@
                                     $isOverdue = $dueDate->isPast();
                                 @endphp
                                 <div class="d-flex flex-column">
-                                    <span class="badge rounded-pill {{ $isOverdue ? 'bg-danger' : 'bg-warning text-dark' }} px-3 py-2" style="width: fit-content;">
-                                        <i class="far fa-clock me-1"></i> {{ $dueDate->translatedFormat('d M Y') }}
+                                    <span class="badge rounded-pill {{ $isOverdue ? 'bg-danger' : 'bg-light text-primary border border-primary' }} px-3 py-2 fw-bold" style="width: fit-content;">
+                                        <i class="far fa-calendar-check me-1"></i> {{ $dueDate->translatedFormat('d M Y') }}
                                     </span>
                                     @if($isOverdue)
-                                        <small class="text-danger mt-1 fw-bold">Sudah telat!</small>
+                                        <small class="text-danger mt-1 fw-800 text-uppercase" style="font-size: 9px;">Segera Kembalikan!</small>
                                     @endif
                                 </div>
                             </td>
                             <td class="text-center">
                                 <form action="{{ route('siswa.kembali.proses', $loan->id) }}" method="POST">
                                     @csrf
-                                    <button type="submit" class="btn btn-success btn-action shadow-sm" onclick="return confirm('Apakah Anda yakin ingin mengembalikan buku ini?')">
-                                        Kembalikan
+                                    <button type="submit" class="btn btn-primary-puspin btn-action shadow-sm" onclick="return confirm('Proses pengembalian buku ini?')">
+                                        Selesaikan
                                     </button>
                                 </form>
                             </td>
@@ -222,8 +279,11 @@
                         @empty
                         <tr>
                             <td colspan="4" class="text-center py-5">
-                                <h5 class="text-muted fw-bold">Belum ada buku di rakmu</h5>
-                                <p class="text-muted small">Cari buku menarik dan mulailah membaca!</p>
+                                <div class="py-4">
+                                    <i class="fas fa-ghost fs-1 text-light mb-3"></i>
+                                    <h5 class="text-muted fw-800">Rak Masih Kosong</h5>
+                                    <p class="text-muted small">Cari koleksi pertamamu di menu jelajah.</p>
+                                </div>
                             </td>
                         </tr>
                         @endforelse
@@ -233,8 +293,8 @@
         </div>
     </div>
 
-    <div class="text-center mt-5 mb-4 text-muted small">
-        &copy; 2026 <strong>ReadNest Library</strong>. Dibuat untuk Literasi.
+    <div class="text-center mt-5 mb-4">
+        <p class="text-muted small fw-bold">PusPin Engine v2.0 • Sistem Manajemen Literasi</p>
     </div>
 </div>
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Buku - ReadNest</title>
+    <title>Tambah Buku - PusPin</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -11,9 +11,10 @@
 
     <style>
         :root {
-            --primary: #667eea;
-            --secondary: #764ba2;
-            --dark-bg: #f4f7fe;
+            --primary: #0077ff; /* Electric Blue */
+            --secondary: #0a192f; /* Deep Navy */
+            --cyan-glow: #00f2ff;
+            --dark-bg: #f8fafc;
         }
 
         body {
@@ -27,93 +28,107 @@
 
         .card-form {
             border: none;
-            border-radius: 24px;
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
-            padding: 20px;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 25px 50px rgba(0, 119, 255, 0.08);
+            padding: 25px;
+            border: 1px solid rgba(0, 119, 255, 0.05);
         }
 
         .form-label {
-            font-weight: 600;
-            font-size: 0.9rem;
-            color: #4a5568;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--secondary);
             margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .input-group-text {
-            background-color: transparent;
+            background-color: #f0f7ff;
             border-right: none;
             color: var(--primary);
-            border-radius: 12px 0 0 12px;
+            border-radius: 14px 0 0 14px;
+            border-color: #e2e8f0;
+            padding-left: 18px;
+            padding-right: 18px;
         }
 
-        .form-control {
+        .form-control, .form-select {
             border-left: none;
-            border-radius: 0 12px 12px 0;
-            padding: 12px;
+            border-radius: 0 14px 14px 0;
+            padding: 12px 15px;
             border-color: #e2e8f0;
+            font-size: 0.95rem;
         }
 
-        .form-control:focus {
+        .form-control:focus, .form-select:focus {
             box-shadow: none;
-            border-color: #e2e8f0;
-            background-color: #fff;
-        }
-
-        .input-group:focus-within .input-group-text,
-        .input-group:focus-within .form-control {
             border-color: var(--primary);
             background-color: #fff;
+        }
+
+        .input-group:focus-within .input-group-text {
+            border-color: var(--primary);
+            background-color: #fff;
+            color: var(--primary);
         }
 
         .btn-save {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             border: none;
-            padding: 12px 30px;
-            border-radius: 12px;
-            font-weight: 700;
+            padding: 14px 30px;
+            border-radius: 15px;
+            font-weight: 800;
             color: white;
-            transition: all 0.3s;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            letter-spacing: 0.5px;
         }
 
         .btn-save:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0, 119, 255, 0.3);
             color: white;
         }
 
         .btn-cancel {
-            background: #edf2f7;
-            color: #718096;
+            background: #f1f5f9;
+            color: #64748b;
             border: none;
-            padding: 12px 30px;
-            border-radius: 12px;
-            font-weight: 600;
+            padding: 14px 30px;
+            border-radius: 15px;
+            font-weight: 700;
             transition: all 0.3s;
         }
 
         .btn-cancel:hover {
             background: #e2e8f0;
-            color: #4a5568;
+            color: #1e293b;
         }
 
         .header-section {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 35px;
         }
 
         .icon-box {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(0, 119, 255, 0.1), rgba(0, 242, 255, 0.1));
             color: var(--primary);
-            border-radius: 18px;
+            border-radius: 22px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 15px;
-            font-size: 1.5rem;
+            margin: 0 auto 18px;
+            font-size: 1.8rem;
+            box-shadow: inset 0 0 15px rgba(0, 119, 255, 0.05);
+        }
+
+        .form-text {
+            color: #94a3b8;
+            font-weight: 500;
         }
     </style>
 </head>
@@ -121,76 +136,81 @@
 
 <div class="container py-5">
     <div class="row justify-content-center">
-        <div class="col-lg-6 col-md-8">
+        <div class="col-lg-6 col-md-9">
             <div class="card card-form">
                 <div class="card-body">
                     <div class="header-section">
                         <div class="icon-box">
-                            <i class="fas fa-book-medical"></i>
+                            <i class="fas fa-plus-circle"></i>
                         </div>
-                        <h4 class="fw-bold mb-1">Tambah Buku Baru</h4>
-                        <p class="text-muted small">Lengkapi informasi buku untuk koleksi perpustakaan</p>
+                        <h4 class="fw-800 mb-1" style="color: var(--secondary);">Registrasi Koleksi</h4>
+                        <p class="text-muted small">Input aset literasi baru ke dalam ekosistem PusPin</p>
                     </div>
 
                     <form action="{{ route('admin.books.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
 
                         <div class="mb-4">
-                            <label class="form-label">Judul Buku</label>
+                            <label class="form-label">Judul Publikasi</label>
                             <div class="input-group">
-                                <span class="input-group-text"><i class="fas fa-bookmark"></i></span>
-                                <input type="text" name="title" class="form-control" placeholder="Contoh: Laskar Pelangi" required>
+                                <span class="input-group-text"><i class="fas fa-book"></i></span>
+                                <input type="text" name="title" class="form-control" placeholder="Masukkan judul lengkap..." required>
                             </div>
                         </div>
 
                         <div class="mb-4">
-                            <label class="form-label">Penulis / Pengarang</label>
+                            <label class="form-label">Penulis / Kontributor</label>
                             <div class="input-group">
-                                <span class="input-group-text"><i class="fas fa-user-edit"></i></span>
-                                <input type="text" name="author" class="form-control" placeholder="Nama penulis..." required>
+                                <span class="input-group-text"><i class="fas fa-pen-nib"></i></span>
+                                <input type="text" name="author" class="form-control" placeholder="Nama penulis utama..." required>
                             </div>
                         </div>
 
                         <div class="row">
                             <div class="col-md-6 mb-4">
-                                <label class="form-label">Jumlah Stok</label>
+                                <label class="form-label">Ketersediaan Stok</label>
                                 <div class="input-group">
-                                    <span class="input-group-text"><i class="fas fa-layer-group"></i></span>
+                                    <span class="input-group-text"><i class="fas fa-boxes-stacked"></i></span>
                                     <input type="number" name="stock" class="form-control" placeholder="0" min="1" required>
                                 </div>
                             </div>
 
                             <div class="col-md-6 mb-4">
-                                <label class="form-label">Kategori</label>
+                                <label class="form-label">Kategori Arsip</label>
                                 <div class="input-group">
-                                    <span class="input-group-text"><i class="fas fa-tags"></i></span>
-                                    <select name="category_id" class="form-control" required>
-                                        <option value="">Pilih Kategori</option>
+                                    <span class="input-group-text"><i class="fas fa-folder-tree"></i></span>
+                                    <select name="category_id" class="form-select" required>
+                                        <option value="" selected disabled>Pilih Kategori</option>
                                         @foreach($categories as $category)
                                             <option value="{{ $category->id }}">{{ $category->name }}</option>
                                         @endforeach
                                     </select>
                                 </div>
                             </div>
+                        </div>
 
                         <div class="mb-4">
-                            <label class="form-label">Sampul Buku (Opsional)</label>
-                            <input type="file" name="cover" class="form-control" style="border-left: 1px solid #e2e8f0; border-radius: 12px;" accept="image/*">
+                            <label class="form-label">Visual Sampul (Opsional)</label>
+                            <input type="file" name="cover" class="form-control" style="border-left: 1px solid #e2e8f0; border-radius: 14px;" accept="image/*">
                             <div class="form-text mt-2" style="font-size: 0.75rem;">
-                                <i class="fas fa-info-circle me-1"></i> Gunakan format JPG/PNG, maksimal 2MB.
+                                <i class="fas fa-shield-halved me-1 text-primary"></i> Standar sistem: JPG/PNG, Max 2MB.
                             </div>
                         </div>
 
                         <div class="d-flex gap-3 mt-4">
                             <a href="{{ route('admin.books.index') }}" class="btn btn-cancel flex-grow-1 text-center text-decoration-none">
-                                <i class="fas fa-arrow-left me-2"></i> Batal
+                                <i class="fas fa-times me-2"></i> Batal
                             </a>
                             <button type="submit" class="btn btn-save flex-grow-1">
-                                <i class="fas fa-save me-2"></i> Simpan Koleksi
+                                <i class="fas fa-cloud-arrow-up me-2"></i> Deploy Data
                             </button>
                         </div>
                     </form>
                 </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <p class="small text-muted fw-semibold">PusPin v2.0 - Library Management System</p>
             </div>
         </div>
     </div>

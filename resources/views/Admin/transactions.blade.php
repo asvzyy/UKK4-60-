@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Riwayat Transaksi - ReadNest</title>
+    <title>Riwayat Transaksi - PusPin</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -11,9 +11,10 @@
 
     <style>
         :root {
-            --primary: #667eea;
-            --secondary: #764ba2;
-            --dark-bg: #f4f7fe;
+            --primary: #0077ff; /* Electric Blue */
+            --secondary: #0a192f; /* Deep Navy */
+            --cyan-glow: #00f2ff;
+            --dark-bg: #f8fafc;
             --sidebar-width: 280px;
         }
 
@@ -31,31 +32,31 @@
             position: fixed;
             transition: all 0.3s;
             z-index: 1000;
-            border-right: 1px solid rgba(0,0,0,0.05);
+            border-right: 1px solid rgba(0, 119, 255, 0.1);
         }
 
-        .sidebar-header { padding: 30px 25px; text-align: center; }
-        .sidebar-logo { width: 230px; height: 100%; object-fit: contain; margin-bottom: 15px; }
+        .sidebar-header { padding: 35px 25px; text-align: center; }
+        .sidebar-logo { width: 180px; height: auto; margin-bottom: 10px; }
         .sidebar-nav { padding: 0 15px; }
 
         .sidebar a {
-            color: #8392a5;
+            color: #64748b;
             text-decoration: none;
             display: flex;
             align-items: center;
             padding: 14px 20px;
             margin-bottom: 8px;
-            border-radius: 12px;
+            border-radius: 15px;
             transition: all 0.3s;
             font-weight: 600;
         }
 
         .sidebar a i { margin-right: 12px; font-size: 1.1rem; }
-        .sidebar a:hover { background: rgba(102, 126, 234, 0.05); color: var(--primary); }
+        .sidebar a:hover { background: rgba(0, 119, 255, 0.05); color: var(--primary); }
         .sidebar a.active {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            background: linear-gradient(135deg, var(--primary), var(--cyan-glow));
             color: white;
-            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.2);
+            box-shadow: 0 8px 20px rgba(0, 119, 255, 0.25);
         }
 
         /* Main Content */
@@ -68,72 +69,94 @@
         /* Table Card */
         .card-table {
             border: none;
-            border-radius: 20px;
+            border-radius: 25px;
             background: white;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            box-shadow: 0 10px 30px rgba(0, 119, 255, 0.03);
             overflow: hidden;
         }
 
         .table thead {
-            background-color: #f8fafc;
-            color: #8392a5;
-            font-weight: 700;
+            background-color: #f0f7ff;
+            color: var(--secondary);
+            font-weight: 800;
             text-transform: uppercase;
-            font-size: 0.75rem;
-            letter-spacing: 1px;
+            font-size: 0.7rem;
+            letter-spacing: 1.2px;
         }
 
         .table thead th { padding: 20px; border-bottom: none; }
-        .table tbody td { padding: 20px; vertical-align: middle; border-bottom: 1px solid #f1f5f9; }
+        .table tbody td { padding: 18px 20px; vertical-align: middle; border-bottom: 1px solid #f1f5f9; }
 
         .book-title-cell {
-            max-width: 250px;
+            max-width: 280px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            font-weight: 600;
+            font-weight: 700;
+            color: var(--secondary);
         }
 
         .badge-status {
             padding: 8px 14px;
-            border-radius: 10px;
-            font-weight: 700;
+            border-radius: 12px;
+            font-weight: 800;
             font-size: 0.7rem;
             display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+        }
+
+        .status-borrowed { background: #fff7ed; color: #c2410c; border: 1px solid #ffedd5; }
+        .status-returned { background: #f0fdf4; color: #15803d; border: 1px solid #dcfce7; }
+
+        .date-info {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #64748b;
+            display: flex;
             align-items: center;
             gap: 6px;
         }
 
-        .status-borrowed { background: rgba(245, 158, 11, 0.1); color: #d97706; }
-        .status-returned { background: rgba(34, 197, 94, 0.1); color: #16a34a; }
-
-        .date-info {
-            font-size: 0.85rem;
-            color: #64748b;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
         .btn-delete {
-            color: #cbd5e1;
+            width: 36px;
+            height: 36px;
+            background: #fff1f2;
+            color: #e11d48;
+            border-radius: 10px;
             transition: all 0.2s;
             border: none;
-            background: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .btn-delete:hover { color: #ef4444; transform: scale(1.1); }
+        .btn-delete:hover {
+            background: #e11d48;
+            color: white;
+            transform: scale(1.1);
+        }
 
-        /* Category Badge Style */
         .category-pill {
-            background: #f0f3ff;
+            background: #f0f7ff;
             color: var(--primary);
-            padding: 2px 10px;
-            border-radius: 6px;
-            font-size: 0.7rem;
-            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.65rem;
+            font-weight: 800;
             display: inline-block;
-            margin-top: 4px;
+            margin-top: 6px;
+            border: 1px solid rgba(0, 119, 255, 0.1);
+        }
+
+        .stat-badge {
+            background: white;
+            color: var(--secondary);
+            border: 2px solid #f0f7ff;
+            padding: 12px 24px;
+            border-radius: 18px;
+            font-weight: 800;
         }
     </style>
 </head>
@@ -142,33 +165,32 @@
 <div class="d-flex">
     <nav class="sidebar shadow-sm">
         <div class="sidebar-header">
-            <img src="{{ asset('logo/Readnest.png') }}" alt="Logo" class="sidebar-logo">
-            <h5 class="fw-bold mb-0" style="background: linear-gradient(to right, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">ReadNest</h5>
-            <p class="small text-muted mb-0">Administrator</p>
+            <img src="{{ asset('logo/Puspin.png') }}" alt="PusPin Logo" class="sidebar-logo">
+            <p class="small text-muted mb-0 fw-bold">System Administrator</p>
         </div>
 
         <div class="sidebar-nav">
             <a href="{{ route('admin.dashboard') }}">
-                <i class="fas fa-th-large"></i> Dashboard
+                <i class="fas fa-chart-pie"></i> Dashboard
             </a>
             <a href="{{ route('admin.books.index') }}">
-                <i class="fas fa-book"></i> Koleksi Buku
+                <i class="fas fa-book-medical"></i> Koleksi Buku
             </a>
-            <a href="{{ route('admin.categories.index') }}" class="{{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
-                <i class="fas fa-list me-2"></i> Kelola Kategori
+            <a href="{{ route('admin.categories.index') }}">
+                <i class="fas fa-tags"></i> Kategori
             </a>
             <a href="{{ route('admin.members') }}">
-                <i class="fas fa-user-friends"></i> Data Anggota
+                <i class="fas fa-user-shield"></i> Data Anggota
             </a>
             <a href="{{ route('admin.transactions') }}" class="active">
-                <i class="fas fa-sync-alt"></i> Transaksi
+                <i class="fas fa-receipt"></i> Transaksi
             </a>
 
             <div style="margin-top: 100px; padding: 0 20px;">
                 <hr class="opacity-10">
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
-                    <button type="submit" class="btn btn-light w-100 text-danger fw-bold border-0 py-2">
+                    <button type="submit" class="btn btn-outline-danger w-100 fw-bold border-2 py-2" style="border-radius: 12px;">
                         <i class="fas fa-power-off me-2"></i>Keluar
                     </button>
                 </form>
@@ -179,19 +201,22 @@
     <main class="main-content">
         <div class="d-flex justify-content-between align-items-center mb-5">
             <div>
-                <h3 class="fw-bold mb-1">Log Peminjaman</h3>
-                <p class="text-muted mb-0">Riwayat buku keluar dan masuk.</p>
+                <h3 class="fw-800 mb-1" style="color: var(--secondary);">Log Transaksi</h3>
+                <p class="text-muted mb-0">Audit riwayat sirkulasi aset literasi PusPin.</p>
             </div>
             <div class="text-end">
-                <span class="badge bg-white text-primary shadow-sm px-4 py-3 rounded-pill border fw-bold">
-                    <i class="fas fa-exchange-alt me-2"></i> {{ $transactions->count() }} Transaksi Terdata
-                </span>
+                <div class="stat-badge shadow-sm">
+                    <i class="fas fa-exchange-alt me-2 text-primary"></i> {{ $transactions->count() }} <span class="text-muted fw-normal ms-1">Record Terdata</span>
+                </div>
             </div>
         </div>
 
         @if(session('success'))
-            <div class="alert alert-success border-0 shadow-sm alert-dismissible fade show mb-4" style="border-radius: 15px;">
-                <i class="fas fa-check-circle me-2"></i> {{ session('success') }}
+            <div class="alert alert-success border-0 shadow-sm alert-dismissible fade show mb-4" style="border-radius: 18px; background: #ecfdf5; color: #065f46;">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-check-double me-3 fs-5"></i>
+                    <span class="fw-bold">{{ session('success') }}</span>
+                </div>
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         @endif
@@ -201,11 +226,11 @@
                 <table class="table table-hover align-middle mb-0">
                     <thead>
                         <tr>
-                            <th class="ps-4">Peminjam</th>
-                            <th>Info Buku</th>
-                            <th>Tanggal Pinjam</th>
-                            <th class="text-center">Status</th>
-                            <th class="text-center">Aksi</th>
+                            <th class="ps-4">Entitas Peminjam</th>
+                            <th>Detail Aset</th>
+                            <th>Waktu Peminjaman</th>
+                            <th class="text-center">Status Alur</th>
+                            <th class="text-center">Audit</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -213,32 +238,32 @@
                         <tr>
                             <td class="ps-4">
                                 <div class="d-flex align-items-center">
-                                    <img src="https://ui-avatars.com/api/?name={{ urlencode($transaction->user->name) }}&background=667eea&color=fff&bold=true"
-                                         class="rounded-circle me-3" width="35" height="35" alt="User">
-                                    <span class="fw-bold text-dark">{{ $transaction->user->name }}</span>
+                                    <img src="https://ui-avatars.com/api/?name={{ urlencode($transaction->user->name) }}&background=0077ff&color=fff&bold=true"
+                                         class="rounded-3 me-3" width="38" height="38" alt="User">
+                                    <span class="fw-800 text-dark">{{ $transaction->user->name }}</span>
                                 </div>
                             </td>
                             <td>
-                                <div class="book-title-cell text-dark">{{ $transaction->book->title }}</div>
+                                <div class="book-title-cell">{{ $transaction->book->title }}</div>
                                 <div class="category-pill">
-                                    <i class="" style="font-size: 0.6rem;"></i>
-                                    {{ $transaction->book->category->name ?? 'Tanpa Kategori' }}
+                                    <i class="fas fa-bookmark me-1" style="font-size: 0.6rem;"></i>
+                                    {{ $transaction->book->category->name ?? 'Uncategorized' }}
                                 </div>
                             </td>
                             <td>
                                 <div class="date-info">
-                                    <i class="far fa-calendar-alt text-primary"></i>
+                                    <i class="far fa-clock text-primary"></i>
                                     {{ \Carbon\Carbon::parse($transaction->loan_date)->translatedFormat('d M Y') }}
                                 </div>
                             </td>
                             <td class="text-center">
                                 @if($transaction->status == 'borrowed')
                                     <span class="badge-status status-borrowed">
-                                        <i class="fas fa-hourglass-half"></i> Dipinjam
+                                        <i class="fas fa-spinner fa-spin"></i> Dalam Pinjaman
                                     </span>
                                 @else
                                     <span class="badge-status status-returned">
-                                        <i class="fas fa-check-double"></i> Selesai
+                                        <i class="fas fa-check-circle"></i> Dikembalikan
                                     </span>
                                 @endif
                             </td>
@@ -246,9 +271,9 @@
                                 <form action="{{ route('admin.transactions.destroy', $transaction->id) }}" method="POST" class="d-inline">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn-delete"
-                                            onclick="return confirm('Hapus permanen riwayat transaksi ini?')">
-                                        <i class="fas fa-trash-alt"></i>
+                                    <button type="submit" class="btn-delete shadow-sm"
+                                            onclick="return confirm('Hapus permanen record transaksi ini dari sistem?')">
+                                        <i class="fas fa-trash"></i>
                                     </button>
                                 </form>
                             </td>
@@ -256,11 +281,10 @@
                         @empty
                         <tr>
                             <td colspan="5" class="text-center py-5">
-                                <div class="opacity-25 mb-3">
-                                    <i class="fas fa-receipt fa-4x"></i>
+                                <div class="py-4">
+                                    <h6 class="fw-bold text-dark">Arsip Kosong</h6>
+                                    <p class="small text-muted">Belum ada aktivitas sirkulasi buku yang tercatat.</p>
                                 </div>
-                                <h6 class="fw-bold text-muted">Tidak ada riwayat transaksi</h6>
-                                <p class="small text-muted">Aktivitas peminjaman akan muncul di sini.</p>
                             </td>
                         </tr>
                         @endforelse

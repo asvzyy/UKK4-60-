@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kelola Kategori - ReadNest</title>
+    <title>Kelola Kategori - PusPin</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -11,9 +11,10 @@
 
     <style>
         :root {
-            --primary: #667eea;
-            --secondary: #764ba2;
-            --dark-bg: #f4f7fe;
+            --primary: #0077ff;
+            --secondary: #0a192f;
+            --cyan-glow: #00f2ff;
+            --dark-bg: #f8fafc;
             --sidebar-width: 280px;
         }
 
@@ -31,31 +32,31 @@
             position: fixed;
             transition: all 0.3s;
             z-index: 1000;
-            border-right: 1px solid rgba(0,0,0,0.05);
+            border-right: 1px solid rgba(0, 119, 255, 0.1);
         }
 
-        .sidebar-header { padding: 30px 25px; text-align: center; }
-        .sidebar-logo { width: 230px; height: 100%; object-fit: contain; margin-bottom: 15px; }
+        .sidebar-header { padding: 35px 25px; text-align: center; }
+        .sidebar-logo { width: 180px; height: auto; margin-bottom: 10px; }
         .sidebar-nav { padding: 0 15px; }
 
         .sidebar a {
-            color: #8392a5;
+            color: #64748b;
             text-decoration: none;
             display: flex;
             align-items: center;
             padding: 14px 20px;
             margin-bottom: 8px;
-            border-radius: 12px;
+            border-radius: 15px;
             transition: all 0.3s;
             font-weight: 600;
         }
 
         .sidebar a i { margin-right: 12px; font-size: 1.1rem; }
-        .sidebar a:hover { background: rgba(102, 126, 234, 0.05); color: var(--primary); }
+        .sidebar a:hover { background: rgba(0, 119, 255, 0.05); color: var(--primary); }
         .sidebar a.active {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            background: linear-gradient(135deg, var(--primary), var(--cyan-glow));
             color: white;
-            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.2);
+            box-shadow: 0 8px 20px rgba(0, 119, 255, 0.25);
         }
 
         /* Main Content */
@@ -68,70 +69,85 @@
         /* Card & Table Styling */
         .card-custom {
             border: none;
-            border-radius: 20px;
+            border-radius: 25px;
             background: white;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            box-shadow: 0 10px 30px rgba(0, 119, 255, 0.03);
             overflow: hidden;
         }
 
         .table thead {
-            background-color: #f8fafc;
-            color: #8392a5;
-            font-weight: 700;
+            background-color: #f0f7ff;
+            color: var(--secondary);
+            font-weight: 800;
             text-transform: uppercase;
-            font-size: 0.75rem;
-            letter-spacing: 1px;
+            font-size: 0.7rem;
+            letter-spacing: 1.2px;
         }
 
         .table thead th { padding: 20px; border-bottom: none; }
-        .table tbody td { padding: 15px 20px; vertical-align: middle; border-bottom: 1px solid #f1f5f9; }
+        .table tbody td { padding: 18px 20px; vertical-align: middle; border-bottom: 1px solid #f1f5f9; }
 
         /* Category Badge */
         .category-badge {
-            background: rgba(102, 126, 234, 0.1);
-            color: var(--primary);
-            padding: 8px 16px;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 0.85rem;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            border: 1px solid rgba(3, 105, 161, 0.1);
+            display: inline-block;
         }
 
         /* Forms */
         .form-control-custom {
-            border-radius: 12px;
-            padding: 12px 15px;
-            border: 1px solid #e2e8f0;
-        }
-
-        .btn-add {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border: none;
-            padding: 12px;
-            border-radius: 12px;
-            font-weight: 600;
-            color: white;
+            border-radius: 15px;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
             transition: all 0.3s;
         }
 
+        .form-control-custom:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(0, 119, 255, 0.1);
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border: none;
+            padding: 14px;
+            border-radius: 15px;
+            font-weight: 700;
+            color: white;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+        }
+
         .btn-add:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 15px rgba(102, 126, 234, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 119, 255, 0.2);
+            filter: brightness(1.1);
             color: white;
         }
 
         .action-icon {
-            width: 35px;
-            height: 35px;
+            width: 38px;
+            height: 38px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            border-radius: 10px;
+            border-radius: 12px;
             transition: all 0.2s;
             text-decoration: none !important;
+            border: none;
         }
 
-        .icon-delete { background: rgba(239, 68, 68, 0.1); color: #dc2626; border: none; }
-        .action-icon:hover { transform: scale(1.1); }
+        .icon-delete { background: #fee2e2; color: #ef4444; }
+        .action-icon:hover {
+            transform: scale(1.15);
+            background: var(--secondary);
+            color: white;
+        }
     </style>
 </head>
 <body>
@@ -139,33 +155,32 @@
 <div class="d-flex">
     <nav class="sidebar shadow-sm">
         <div class="sidebar-header">
-            <img src="{{ asset('logo/Readnest.png') }}" alt="Logo" class="sidebar-logo">
-            <h5 class="fw-bold mb-0" style="background: linear-gradient(to right, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">ReadNest</h5>
-            <p class="small text-muted mb-0">Administrator</p>
+            <img src="{{ asset('logo/Puspin.png') }}" alt="PusPin Logo" class="sidebar-logo">
+            <p class="small text-muted mb-0 fw-bold">System Administrator</p>
         </div>
 
         <div class="sidebar-nav">
             <a href="{{ route('admin.dashboard') }}">
-                <i class="fas fa-th-large"></i> Dashboard
+                <i class="fas fa-chart-pie"></i> Dashboard
             </a>
             <a href="{{ route('admin.books.index') }}">
-                <i class="fas fa-book"></i> Koleksi Buku
+                <i class="fas fa-book-medical"></i> Koleksi Buku
             </a>
             <a href="{{ route('admin.categories.index') }}" class="active">
-                <i class="fas fa-list"></i> Kelola Kategori
+                <i class="fas fa-tags"></i> Kategori
             </a>
             <a href="{{ route('admin.members') }}">
-                <i class="fas fa-user-friends"></i> Data Anggota
+                <i class="fas fa-user-shield"></i> Data Anggota
             </a>
             <a href="{{ route('admin.transactions') }}">
-                <i class="fas fa-sync-alt"></i> Transaksi
+                <i class="fas fa-receipt"></i> Transaksi
             </a>
 
             <div style="margin-top: 100px; padding: 0 20px;">
                 <hr class="opacity-10">
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
-                    <button type="submit" class="btn btn-light w-100 text-danger fw-bold border-0 py-2">
+                    <button type="submit" class="btn btn-outline-danger w-100 fw-bold border-2 py-2" style="border-radius: 12px;">
                         <i class="fas fa-power-off me-2"></i>Keluar
                     </button>
                 </form>
@@ -175,15 +190,15 @@
 
     <main class="main-content">
         <div class="mb-5">
-            <h3 class="fw-bold mb-1">Kelola Kategori</h3>
-            <p class="text-muted mb-0">Organisir buku berdasarkan genre dan topik.</p>
+            <h3 class="fw-800 mb-1" style="color: var(--secondary);">Kelola Kategori</h3>
+            <p class="text-muted mb-0">Klasifikasi aset literasi berdasarkan genre dan segmen perpustakaan.</p>
         </div>
 
         @if(session('success'))
-            <div class="alert alert-success border-0 shadow-sm alert-dismissible fade show mb-4" style="border-radius: 15px;">
+            <div class="alert alert-success border-0 shadow-sm alert-dismissible fade show mb-4" style="border-radius: 18px; background: #ecfdf5; color: #065f46;">
                 <div class="d-flex align-items-center">
-                    <i class="fas fa-check-circle me-2 fs-5"></i>
-                    <span>{{ session('success') }}</span>
+                    <i class="fas fa-check-double me-3 fs-5"></i>
+                    <span class="fw-bold">{{ session('success') }}</span>
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
@@ -191,16 +206,16 @@
 
         <div class="row">
             <div class="col-md-4 mb-4">
-                <div class="card card-custom p-4 shadow-sm">
-                    <h5 class="fw-bold mb-4">Tambah Kategori</h5>
+                <div class="card card-custom p-4 shadow-sm border-top border-primary border-4">
+                    <h5 class="fw-800 mb-4" style="color: var(--secondary);">Entri Kategori Baru</h5>
                     <form action="{{ route('admin.categories.store') }}" method="POST">
                         @csrf
-                        <div class="mb-3">
-                            <label class="form-label small fw-600 text-muted">Nama Kategori</label>
-                            <input type="text" name="name" class="form-control form-control-custom" placeholder="Contoh: Novel, Sains..." required>
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-uppercase text-muted" style="letter-spacing: 1px;">Nama Kategori</label>
+                            <input type="text" name="name" class="form-control form-control-custom" placeholder="e.g. Teknologi, Fiksi Ilmiah..." required>
                         </div>
-                        <button type="submit" class="btn btn-add w-100">
-                            <i class="fas fa-plus-circle me-2"></i>Simpan
+                        <button type="submit" class="btn btn-add w-100 shadow-sm">
+                            <i class="fas fa-save me-2"></i>Simpan Kategori
                         </button>
                     </form>
                 </div>
@@ -212,20 +227,20 @@
                         <table class="table table-hover align-middle mb-0">
                             <thead>
                                 <tr>
-                                    <th class="ps-4">Nama Kategori</th>
-                                    <th class="text-center">Aksi</th>
+                                    <th class="ps-4">Nama Label Kategori</th>
+                                    <th class="text-center">Tindakan</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @forelse($categories as $cat)
                                 <tr>
                                     <td class="ps-4">
-                                        <span class="category-badge">{{ $cat->name }}</span>
+                                        <span class="category-badge"><i class="fas fa-tag me-2 opacity-50"></i>{{ $cat->name }}</span>
                                     </td>
                                     <td class="text-center">
                                         <form action="{{ route('admin.categories.destroy', $cat->id) }}" method="POST" onsubmit="return confirm('Hapus kategori ini? Buku yang terhubung akan kehilangan label kategorinya.')">
                                             @csrf @method('DELETE')
-                                            <button type="submit" class="action-icon icon-delete">
+                                            <button type="submit" class="action-icon icon-delete" title="Hapus Label">
                                                 <i class="fas fa-trash-alt"></i>
                                             </button>
                                         </form>
@@ -234,7 +249,10 @@
                                 @empty
                                 <tr>
                                     <td colspan="2" class="text-center py-5">
-                                        <div class="text-muted small">Belum ada kategori yang ditambahkan.</div>
+                                        <div class="py-4">
+                                            <i class="fas fa-folder-open fa-3x text-light mb-3"></i>
+                                            <p class="text-muted fw-bold">Belum ada kategori yang terdata.</p>
+                                        </div>
                                     </td>
                                 </tr>
                                 @endforelse
