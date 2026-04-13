@@ -35,7 +35,7 @@ class BookController extends Controller
         }
 
         Book::create($validated);
-        return redirect()->route('admin.books.index')->with('success', 'Berhasil menambah koleksi buku!');
+        return redirect()->route('admin.books.index')->with('success', 'Berhasil menambahkan koleksi buku baru!');
     }
 
     public function edit(Book $book) {
@@ -62,7 +62,7 @@ class BookController extends Controller
         }
 
         $book->update($validated);
-        return redirect()->route('admin.books.index')->with('success', "Buku berhasil diedit!");
+        return redirect()->route('admin.books.index')->with('success', "Buku tersebut berhasil diedit!");
     }
 
     public function destroy(Book $book) {
@@ -72,6 +72,6 @@ class BookController extends Controller
 
         \App\Models\Loan::where('book_id', $book->id)->delete();
         $book->delete();
-        return redirect()->route('admin.books.index')->with('success', "Buku {$book->title} berhasil dihapus!");
+        return redirect()->route('admin.books.index')->with('success', "Buku tersebut {$book->title} berhasil dihapus!");
     }
 }

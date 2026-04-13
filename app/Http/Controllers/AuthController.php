@@ -47,7 +47,7 @@ class AuthController extends Controller
 
         $user = User::where('email', $request->email)->first();
         if (!$user) {
-            return back()->withErrors(['email' => 'Email tidak ditemukan!'])->withInput();
+            return back()->withErrors(['email' => 'Email yang anda masukan tidak ditemukan!'])->withInput();
         }
 
         if (Auth::attempt($credentials, $request->remember)) {
@@ -55,7 +55,7 @@ class AuthController extends Controller
             return $this->redirectBasedOnRole();
         }
 
-        return back()->withErrors(['email' => 'Password yang Anda masukkan salah!'])->withInput();
+        return back()->withErrors(['email' => 'Password yang Anda masukkan salah dan tidak sesuai!'])->withInput();
     }
 
     private function redirectBasedOnRole() {

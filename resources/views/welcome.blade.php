@@ -196,7 +196,7 @@
                         @auth
                             <a href="{{ url('/register') }}" class="btn btn-electric btn-modern">Buka Koleksi</a>
                         @else
-                            <a href="{{ route('register') }}" class="btn btn-electric btn-modern">Mulai Jelajah</a>
+                            <a href="{{ route('register') }}" class="btn btn-electric btn-modern">Mulai Menjelajah</a>
                         @endauth
                         <a href="#fitur" class="btn btn-glass btn-modern">Pelajari Fitur</a>
                     </div>
@@ -212,13 +212,13 @@
         <div class="row g-4 justify-content-center">
             <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
                 <div class="stat-item">
-                    <div class="stat-number counter" data-target="3800">0</div>
+                    <div class="stat-number counter" data-target="3900">0</div>
                     <p class="text-uppercase fw-bold text-muted small mt-2">Koleksi PusPin</p>
                 </div>
             </div>
             <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
                 <div class="stat-item">
-                    <div class="stat-number counter" data-target="1500">0</div>
+                    <div class="stat-number counter" data-target="1900">0</div>
                     <p class="text-uppercase fw-bold text-muted small mt-2">Siswa Terdaftar</p>
                 </div>
             </div>
@@ -238,21 +238,21 @@
                     <div class="feature-card">
                         <div class="icon-box"><i class="fas fa-layer-group"></i></div>
                         <h4 class="fw-bold">Rak Pintar</h4>
-                        <p class="text-muted">Organisir buku favoritmu secara otomatis di dalam PusPin.</p>
+                        <p class="text-muted">Temukan buku favoritmu secara otomatis di dalam PusPin.</p>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="feature-card">
                         <div class="icon-box"><i class="fas fa-shield-halved"></i></div>
                         <h4 class="fw-bold">Keamanan</h4>
-                        <p class="text-muted">Privasi bacaanmu terlindungi sepenuhnya oleh enkripsi PusPin.</p>
+                        <p class="text-muted">Privasi bacaanmu terlindungi sepenuhnya oleh PusPin.</p>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="feature-card">
                         <div class="icon-box"><i class="fas fa-gauge-high"></i></div>
                         <h4 class="fw-bold">Cepat</h4>
-                        <p class="text-muted">Akses literasi digital PusPin hanya dalam hitungan detik.</p>
+                        <p class="text-muted">Akses perpustakaan digital PusPin hanya dalam hitungan detik.</p>
                     </div>
                 </div>
             </div>

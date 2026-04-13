@@ -210,7 +210,7 @@
     <div class="card custom-card shadow-sm">
         <div class="card-header bg-white py-4 px-4 d-flex align-items-center justify-content-between">
             <h5 class="mb-0 fw-800" style="color: var(--secondary);">
-                <i class="fas fa-boxes-stacked text-primary me-2"></i> Inventaris Pinjaman
+                <i class="fas fa-boxes-stacked text-primary me-2"></i> Inventaris Peminjaman
             </h5>
             <span class="badge badge-puspin px-4 py-2 rounded-pill">
                 {{ $myLoans->count() }} Koleksi Aktif
@@ -294,7 +294,7 @@
     </div>
 
     <div class="text-center mt-5 mb-4">
-        <p class="text-muted small fw-bold">PusPin Engine v2.0 • Sistem Manajemen Literasi</p>
+        <p class="text-muted small fw-bold"></p>
     </div>
 </div>
 
